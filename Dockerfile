@@ -6,11 +6,7 @@ RUN pip install --no-cache-dir -r requirements-runtime.txt
 
 FROM base AS quality
 RUN pip install --no-cache-dir ruff==0.11.13 pytest==8.4.0
-COPY pyproject.toml README.md ./
-COPY src/ src/
-COPY tests/ tests/
-COPY scripts/ scripts/
-COPY data/ data/
+COPY . .
 RUN ruff check . && python -m pytest -q && python src/validate_data.py data/flights_sample.csv data/contract.json && python -m src.build_model
 
 FROM base AS runtime
