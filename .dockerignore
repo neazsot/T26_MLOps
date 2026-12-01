@@ -1,0 +1,13 @@
+**
+!requirements-runtime.txt
+!pyproject.toml
+!README.md
+!src/
+!src/*.py
+!tests/
+!tests/*.py
+!scripts/
+!scripts/container_smoke.py
+!data/
+!data/flights_sample.csv
+!data/contract.json

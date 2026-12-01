@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    image: mlops-flight-delay:lr6-${SHORT_SHA:?Set SHORT_SHA to the build commit}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    environment:
+      MODEL_PATH: /app/models/model.joblib
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=1)"]
+      interval: 3s
+      timeout: 2s
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

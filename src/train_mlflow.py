@@ -2,8 +2,6 @@ import argparse
 import hashlib
 from pathlib import Path
 
-import mlflow
-import mlflow.sklearn
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_score
@@ -28,6 +26,8 @@ def split_data(df):
 
 
 def main():
+    import mlflow.sklearn
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", required=True)
     parser.add_argument("--contract", required=True)
