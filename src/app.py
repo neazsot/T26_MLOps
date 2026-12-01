@@ -25,7 +25,7 @@ async def lifespan(app):
         app.state.version = version
         app.state.model = model
     except Exception:
-        logging.exception("Could not load model from %s", path)
+        logging.getLogger(__name__).exception("Could not load model from %s", path)
     yield
 
 
