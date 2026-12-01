@@ -11,8 +11,8 @@ RUN ruff check . && python -m pytest -q && python src/validate_data.py data/flig
 
 FROM base AS runtime
 RUN groupadd -g 10001 app && useradd --no-create-home -u 10001 -g app app
-COPY --chmod=0444 --from=quality /app/models/model.joblib models/model.joblib
-COPY --chmod=0444 --from=quality /app/src/app.py src/app.py
+COPY --chmod=0555 --from=quality /app/models/model.joblib models/model.joblib
+COPY --chmod=0555 --from=quality /app/src/app.py src/app.py
 USER 10001:10001
 EXPOSE 8080
 HEALTHCHECK --interval=3s --timeout=2s --start-period=10s CMD ["python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=1)"]
