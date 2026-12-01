@@ -1,0 +1,14 @@
+docker image inspect mlops-flight-delay:lr6-9d8fae4 --format 'id={{.Id}} size={{.Size}} user={{.Config.User}} health={{json .Config.Healthcheck}}'
+id=sha256:a580d145dfce18a1afafef578dec058010cc375bac0195c07be8112d63caca1a size=469364309 user=10001:10001 health={"Interval":3000000000,"StartPeriod":10000000000,"Test":["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=1)"],"Timeout":2000000000}
+status=healthy read_only=true tmpfs={"/tmp":""} cap_drop=["ALL"] security_opt=["no-new-privileges:true"]
+uid=10001(app) gid=10001(app) groups=10001(app)
+/app:
+models
+requirements-runtime.txt
+src
+
+/app/models:
+model.joblib
+
+/app/src:
+app.py
