@@ -4,7 +4,7 @@
 |------|----------|
 | Студент | Третьякова Анастасия Владимировна, Т.МО41, команда 5, @neazsot |
 | Роль | Data test engineer, Model test engineer, Evaluation test engineer |
-| Задача | Issue #<номер твоего Issue> |
+| Задача | Тестирование данных, модели и pipeline — [PR №12](https://github.com/neazsot/T26_MLOps/pull/12). Отдельную issue не создавала. |
 | Личный артефакт | Файлы tests/conftest.py, tests/test_pipeline.py, исправленный src/validate_data.py |
 | Вклад | Написала параметризованные тесты, фикстуры, исправила валидатор для проверки дат |
 | Контролируемый риск | Некорректные данные (DepHour=25, IsWeekend=2, неверная дата) и отсутствие колонки |
