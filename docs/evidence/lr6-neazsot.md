@@ -16,5 +16,3 @@
 docker compose exec app touch /app/lr6-probe
 docker compose exec app touch /tmp/lr6-probe
 ```
-
-При подготовке карточки я использовала ИИ-помощника.
