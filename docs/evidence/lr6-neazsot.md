@@ -19,4 +19,12 @@ touch: cannot touch '/app/lr6-probe': Read-only file system
 
 ## Личное воспроизведение
 
-В запущенном через Compose сервисе выполнить `docker compose exec app touch /app/lr6-probe` и записать собственный вывод. Для контрольного сравнения выполнить `docker compose exec app touch /tmp/lr6-probe`. Личный результат участницы пока ожидается.
+Участница запустила подготовленную команду в графическом терминале Codex. Скриншот личного запуска показывает сообщение Docker CLI:
+
+```text
+dial unix /var/run/docker.sock: connect: no such file or directory
+```
+
+Команда остановилась при подключении к Docker Engine, до выполнения `touch` в контейнере. Codex дополнительно проверил доступность альтернативного сокета `/run/codex-docker/docker.sock` в том же терминале: файл отсутствовал.
+
+Для завершения личной проверки на машине с работающим Docker Engine запустить сервис по [инструкции ЛР6](../../reports/container/README.md) и выполнить `docker compose exec app touch /app/lr6-probe`.
