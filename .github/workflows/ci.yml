@@ -17,3 +17,5 @@ jobs:
       - run: python -m pip install -r requirements-runtime.txt httpx==0.28.1 ruff==0.17.6 pytest==8.4.0
       - run: python -m ruff check .
       - run: python -m pytest -q
+      - run: python scripts/export_openapi.py --output reports/openapi/lr7-openapi.json
+      - run: git diff --exit-code -- reports/openapi/lr7-openapi.json
