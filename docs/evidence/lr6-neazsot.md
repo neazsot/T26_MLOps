@@ -10,9 +10,11 @@
 
 В командной проверке контейнер запретил создание файла в `/app`. Корневая файловая система доступна только для чтения, а для временных файлов выделен `tmpfs` в `/tmp`. Оба параметра зафиксированы в [отчёте inspect](../../reports/container/lr6-inspect.txt).
 
-Для личного воспроизведения я запущу сервис через Compose и проверю запись в оба каталога:
+Я собрала образ `mlops-flight-delay:lr6-e61fe55` и запустила сервис через Docker Compose. Когда контейнер `t26_mlops-app-1` перешёл в состояние `Healthy`, я попробовала создать файл в каталоге приложения.
 
-```sh
-docker compose exec app touch /app/lr6-probe
-docker compose exec app touch /tmp/lr6-probe
+```text
+$ docker compose exec -T app touch /app/lr6-probe
+touch: cannot touch '/app/lr6-probe': Read-only file system
 ```
+
+Так я подтвердила, что настройка `read_only: true` защищает файлы приложения от записи.
