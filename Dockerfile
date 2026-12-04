@@ -5,7 +5,7 @@ COPY requirements-runtime.txt .
 RUN pip install --no-cache-dir -r requirements-runtime.txt
 
 FROM base AS quality
-RUN pip install --no-cache-dir ruff==0.17.6 pytest==8.4.0
+RUN pip install --no-cache-dir ruff==0.17.6 pytest==8.4.0 httpx==0.28.1
 COPY . .
 RUN ruff check . && python -m pytest -q && python src/validate_data.py data/flights_sample.csv data/contract.json && python -m src.build_model
 

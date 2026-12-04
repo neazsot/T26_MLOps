@@ -1,0 +1,95 @@
+[
+  {
+    "case": "valid",
+    "request": {
+      "dep_hour": 9,
+      "is_weekend": 0
+    },
+    "expected_status": 200,
+    "actual_status": 200,
+    "X-Request-ID": "lr7-valid",
+    "response": {
+      "delay_probability": 0.45,
+      "delayed": false,
+      "threshold": 0.5,
+      "model_version": "f9ab069da926",
+      "request_id": "lr7-valid"
+    }
+  },
+  {
+    "case": "hour_out_of_range",
+    "request": {
+      "dep_hour": 24,
+      "is_weekend": 0
+    },
+    "expected_status": 422,
+    "actual_status": 422,
+    "X-Request-ID": "lr7-hour_out_of_range",
+    "response": {
+      "error_code": "validation_error",
+      "message": "Invalid request",
+      "request_id": "lr7-hour_out_of_range",
+      "details": [
+        {
+          "location": [
+            "body",
+            "dep_hour"
+          ],
+          "message": "Input should be less than or equal to 23",
+          "error_type": "less_than_equal"
+        }
+      ]
+    }
+  },
+  {
+    "case": "unknown_field",
+    "request": {
+      "dep_hour": 9,
+      "is_weekend": 0,
+      "actual_delay": 15
+    },
+    "expected_status": 422,
+    "actual_status": 422,
+    "X-Request-ID": "lr7-unknown_field",
+    "response": {
+      "error_code": "validation_error",
+      "message": "Invalid request",
+      "request_id": "lr7-unknown_field",
+      "details": [
+        {
+          "location": [
+            "body",
+            "actual_delay"
+          ],
+          "message": "Extra inputs are not permitted",
+          "error_type": "extra_forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "case": "wrong_type",
+    "request": {
+      "dep_hour": "9",
+      "is_weekend": 0
+    },
+    "expected_status": 422,
+    "actual_status": 422,
+    "X-Request-ID": "lr7-wrong_type",
+    "response": {
+      "error_code": "validation_error",
+      "message": "Invalid request",
+      "request_id": "lr7-wrong_type",
+      "details": [
+        {
+          "location": [
+            "body",
+            "dep_hour"
+          ],
+          "message": "Input should be a valid integer",
+          "error_type": "int_type"
+        }
+      ]
+    }
+  }
+]
