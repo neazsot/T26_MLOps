@@ -37,14 +37,18 @@ def test_prediction(client):
     assert "flight_api_requests_total" in session.get("/metrics").text
 
 
-@pytest.mark.parametrize(("payload", "field"), [
-    ({**VALID, "dep_hour": 24}, "dep_hour"),
-    ({"dep_hour": 9}, "is_weekend"),
-    ({**VALID, "ArrDelay": 15}, "ArrDelay"),
-    ({**VALID, "dep_hour": "9"}, "dep_hour"),
-    ({**VALID, "dep_hour": 9.0}, "dep_hour"),
-    ({**VALID, "is_weekend": True}, "is_weekend"),
-], ids=["range", "missing", "future-field", "string-hour", "float-hour", "boolean"])
+@pytest.mark.parametrize(
+    ("payload", "field"),
+    [
+        ({**VALID, "dep_hour": 24}, "dep_hour"),
+        ({"dep_hour": 9}, "is_weekend"),
+        ({**VALID, "ArrDelay": 15}, "ArrDelay"),
+        ({**VALID, "dep_hour": "9"}, "dep_hour"),
+        ({**VALID, "dep_hour": 9.0}, "dep_hour"),
+        ({**VALID, "is_weekend": True}, "is_weekend"),
+    ],
+    ids=["range", "missing", "future-field", "string-hour", "float-hour", "boolean"],
+)
 def test_rejects_invalid(client, payload, field):
     session, _ = client
     result = session.post("/predict", json=payload)
@@ -71,12 +75,17 @@ def test_openapi_contract():
     assert schema["info"]["version"] == "0.3.0"
     post = schema["paths"]["/predict"]["post"]
     prefix = "#/components/schemas/"
+
     def reference(item):
         return item["content"]["application/json"]["schema"]["$ref"]
+
     assert reference(post["requestBody"]) == prefix + "PredictionRequest"
     request = schema["components"]["schemas"]["PredictionRequest"]
     assert set(request["required"]) == set(VALID)
     assert request["additionalProperties"] is False
-    for status, name in [("200", "PredictionResponse"), ("422", "ErrorResponse"),
-                         ("503", "ErrorResponse")]:
+    for status, name in [
+        ("200", "PredictionResponse"),
+        ("422", "ErrorResponse"),
+        ("503", "ErrorResponse"),
+    ]:
         assert reference(post["responses"][status]) == prefix + name

@@ -7,8 +7,11 @@ from urllib.request import Request, urlopen
 
 def check(base_url, name, payload, expected):
     request_id = f"lr7-{name}"
-    request = Request(base_url.rstrip("/") + "/predict", data=json.dumps(payload).encode(),
-                      headers={"Content-Type": "application/json", "X-Request-ID": request_id})
+    request = Request(
+        base_url.rstrip("/") + "/predict",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "X-Request-ID": request_id},
+    )
     try:
         response = urlopen(request, timeout=5)
     except HTTPError as exc:
@@ -19,17 +22,29 @@ def check(base_url, name, payload, expected):
         header = response.headers.get("X-Request-ID")
 
     if status != expected or header != request_id or body.get("request_id") != header:
-        raise ValueError(f"{name}: unexpected status or request ID ({status}, {header})")
-    if expected == 422 and (body.get("error_code") != "validation_error" or not body.get("details")):
+        raise ValueError(
+            f"{name}: unexpected status or request ID ({status}, {header})"
+        )
+    if expected == 422 and (
+        body.get("error_code") != "validation_error" or not body.get("details")
+    ):
         raise ValueError(f"{name}: invalid error response")
     if expected == 200:
         probability = body["delay_probability"]
-        if not 0 <= probability <= 1 or body["delayed"] != (probability >= body["threshold"]):
+        if not 0 <= probability <= 1 or body["delayed"] != (
+            probability >= body["threshold"]
+        ):
             raise ValueError(f"{name}: invalid prediction")
         if not body["model_version"]:
             raise ValueError(f"{name}: missing model version")
-    return {"case": name, "request": payload, "expected_status": expected,
-            "actual_status": status, "X-Request-ID": header, "response": body}
+    return {
+        "case": name,
+        "request": payload,
+        "expected_status": expected,
+        "actual_status": status,
+        "X-Request-ID": header,
+        "response": body,
+    }
 
 
 def main():

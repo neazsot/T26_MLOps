@@ -9,9 +9,9 @@ from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_sco
 
 def load_data(path):
     df = pd.read_csv(path)
-    df['FlightDate'] = pd.to_datetime(df['FlightDate'])
-    df = df.sort_values('FlightDate').reset_index(drop=True)
-    df['target'] = (df['ArrDelay'] >= 15).astype(int)
+    df["FlightDate"] = pd.to_datetime(df["FlightDate"])
+    df = df.sort_values("FlightDate").reset_index(drop=True)
+    df["target"] = (df["ArrDelay"] >= 15).astype(int)
     return df
 
 
@@ -39,7 +39,7 @@ def main():
     df = load_data(args.data)
     train, val = split_data(df)
 
-    features = ['DepHour', 'IsWeekend']
+    features = ["DepHour", "IsWeekend"]
 
     git_commit = "local_run"
     data_hash = hashlib.sha256(Path(args.data).read_bytes()).hexdigest()
@@ -58,30 +58,26 @@ def main():
         mlflow.set_tag("validation.status", "candidate")
 
         model = RandomForestClassifier(
-            n_estimators=args.n_estimators,
-            max_depth=args.max_depth,
-            random_state=42
+            n_estimators=args.n_estimators, max_depth=args.max_depth, random_state=42
         )
-        model.fit(train[features], train['target'])
+        model.fit(train[features], train["target"])
 
         y_pred_proba = model.predict_proba(val[features])[:, 1]
         y_pred = model.predict(val[features])
 
-        roc_auc = roc_auc_score(val['target'], y_pred_proba)
-        precision = precision_score(val['target'], y_pred, zero_division=0)
-        recall = recall_score(val['target'], y_pred, zero_division=0)
-        f1 = f1_score(val['target'], y_pred, zero_division=0)
+        roc_auc = roc_auc_score(val["target"], y_pred_proba)
+        precision = precision_score(val["target"], y_pred, zero_division=0)
+        recall = recall_score(val["target"], y_pred, zero_division=0)
+        f1 = f1_score(val["target"], y_pred, zero_division=0)
 
         mlflow.log_metric("validation_roc_auc", roc_auc)
         mlflow.log_metric("validation_precision", precision)
         mlflow.log_metric("validation_recall", recall)
         mlflow.log_metric("validation_f1", f1)
-        mlflow.log_metric("positive_class_share", float(val['target'].mean()))
+        mlflow.log_metric("positive_class_share", float(val["target"].mean()))
 
         mlflow.sklearn.log_model(
-            model,
-            "model",
-            skops_trusted_types=["sklearn.tree._tree.Tree"]
+            model, "model", skops_trusted_types=["sklearn.tree._tree.Tree"]
         )
 
         print(f"Run completed: ROC AUC = {roc_auc:.4f}, F1 = {f1:.4f}")
