@@ -11,3 +11,7 @@
 !data/
 !data/flights_sample.csv
 !data/contract.json
+
+!.github/
+!.github/workflows/
+!.github/workflows/ci.yml

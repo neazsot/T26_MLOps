@@ -24,8 +24,11 @@ def main():
     else:
         raise TimeoutError("Model did not become ready")
 
-    request = Request(base + "/predict", data=b'{"dep_hour":12,"is_weekend":0}',
-                      headers={"Content-Type": "application/json"})
+    request = Request(
+        base + "/predict",
+        data=b'{"dep_hour":12,"is_weekend":0}',
+        headers={"Content-Type": "application/json"},
+    )
     with urlopen(request, timeout=5) as response:
         if response.status != 200:
             raise ValueError(f"Unexpected HTTP status {response.status}")
